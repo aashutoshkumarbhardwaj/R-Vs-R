@@ -197,8 +197,11 @@ def retrieve(
         return []
     
     pairs = [[query, doc.page_content] for doc in candidates]
-    scores = reranker_model.predict(pairs)
-    
+    if reranker_model is not None:
+        scores = reranker_model.predict(pairs)
+    else:   
+        scores = [0] * len(candidates)
+
     # Combine documents with their reranker scores
     scored_documents = sorted(
         zip(candidates, scores), key=lambda x: x[1], reverse=True
@@ -389,6 +392,7 @@ def get_embedding_manager() -> EmbeddingManager:
     return _embedding_manager
 
 
+
 def get_vector_store() -> VectorStore:
     """Get or create vector store."""
     global _vector_store
@@ -398,13 +402,14 @@ def get_vector_store() -> VectorStore:
 
 
 def get_reranker_model() -> CrossEncoder:
-    """Get or create reranker model."""
-    global _reranker_model
-    if _reranker_model is None:
-        logger.info(f"Loading Reranker model: {Config.RERANKER_MODEL}...")
-        _reranker_model = CrossEncoder(Config.RERANKER_MODEL)
-        logger.info("Reranker model loaded successfully.")
-    return _reranker_model
+    # """Get or create reranker model."""
+    # global _reranker_model
+    # if _reranker_model is None:
+    #     logger.info(f"Loading Reranker model: {Config.RERANKER_MODEL}...")
+    #     _reranker_model = CrossEncoder(Config.RERANKER_MODEL)
+    #     logger.info("Reranker model loaded successfully.")
+    # return _reranker_model
+    return None
 
 
 # ============================================================================

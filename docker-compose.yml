@@ -1,0 +1,30 @@
+services:
+  resume-rag-api:
+    build: .
+    container_name: resume-rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PDF_DIR=./data/pdf
+      - VECTOR_STORE_DIR=./data/vector_store
+      - EMBEDDING_MODEL=BAAI/bge-large-en-v1.5
+      - RERANKER_MODEL=BAAI/bge-reranker-large
+      - TOP_K=5
+      - INITIAL_RETRIEVAL_K=15
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEBUG=false
+      - LANGCHAIN_TRACING_V2=false
+    volumes:
+      - ./data/pdf:/app/data/pdf:ro
+      - ./data/vector_store:/app/data/vector_store
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  vector_store_data:

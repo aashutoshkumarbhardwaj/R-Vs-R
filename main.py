@@ -521,9 +521,8 @@ async def startup_event():
     
     # Pre-load models
     try:
-        get_embedding_manager()
+        
         get_vector_store()
-        get_reranker_model()
         logger.info("All components initialized successfully")
     except Exception as e:
         logger.error(f"Error during startup: {str(e)}")

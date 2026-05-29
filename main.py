@@ -43,8 +43,8 @@ class Config:
     VECTOR_STORE_DIR = os.getenv("VECTOR_STORE_DIR", "./data/vector_store")
     
     # Model configuration
-    EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-large-en-v1.5")
-    RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-large")
+    EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+    RERANKER_MODEL = os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
     
     # Retrieval parameters
     TOP_K = int(os.getenv("TOP_K", "5"))

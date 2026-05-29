@@ -134,7 +134,6 @@ dmypy.json
 Thumbs.db
 
 # Project specific
-data/pdf/*.pdf
-data/vector_store/
+
 .langsmith
 *.lock
